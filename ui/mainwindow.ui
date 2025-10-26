@@ -1,0 +1,1134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1073</width>
+    <height>809</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>FlexRTK</string>
+  </property>
+  <property name="windowIcon">
+   <iconset resource="../resources/resources.qrc">
+    <normaloff>:/icons/flexrtkk.png</normaloff>:/icons/flexrtkk.png</iconset>
+  </property>
+  <property name="windowOpacity">
+   <double>1.000000000000000</double>
+  </property>
+  <property name="layoutDirection">
+   <enum>Qt::LayoutDirection::LeftToRight</enum>
+  </property>
+  <property name="iconSize">
+   <size>
+    <width>30</width>
+    <height>30</height>
+   </size>
+  </property>
+  <property name="toolButtonStyle">
+   <enum>Qt::ToolButtonStyle::ToolButtonTextUnderIcon</enum>
+  </property>
+  <widget class="QWidget" name="centralWidget">
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <item>
+     <widget class="QTabWidget" name="centralTabWidget">
+      <property name="currentIndex">
+       <number>1</number>
+      </property>
+      <widget class="QWidget" name="trajectoryTab">
+       <attribute name="icon">
+        <iconset resource="../resources/resources.qrc">
+         <normaloff>:/icons/post.png</normaloff>:/icons/post.png</iconset>
+       </attribute>
+       <attribute name="title">
+        <string>轨迹显示</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_2">
+        <item>
+         <widget class="MapWidget" name="mapWidget" native="true"/>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="trajectoryButtonLayout">
+          <item>
+           <widget class="QPushButton" name="zoomInButton">
+            <property name="text">
+             <string>放大</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="zoomOutButton">
+            <property name="text">
+             <string>缩小</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="zoomFitButton">
+            <property name="text">
+             <string>适应窗口</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="horizontalSpacer">
+            <property name="orientation">
+             <enum>Qt::Orientation::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="resultsTab">
+       <attribute name="icon">
+        <iconset resource="../resources/resources.qrc">
+         <normaloff>:/icons/jieguo.png</normaloff>:/icons/jieguo.png</iconset>
+       </attribute>
+       <attribute name="title">
+        <string>结果数据</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_3">
+        <item>
+         <layout class="QHBoxLayout" name="resultsFilterLayout">
+          <item>
+           <widget class="QLabel" name="qualityFilterLabel">
+            <property name="text">
+             <string>定位质量过滤:</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QComboBox" name="qualityFilterCombo">
+            <item>
+             <property name="text">
+              <string>全部</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>单点定位(5)</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>RTD(4)</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>浮点解(2)</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>固定解(1)</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>SBAS(3)</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item>
+           <spacer name="horizontalSpacer_2">
+            <property name="orientation">
+             <enum>Qt::Orientation::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QPushButton" name="clearResultsButton">
+            <property name="text">
+             <string>清除结果</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="exportButton">
+            <property name="text">
+             <string>导出数据</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="buttonExportPdfReport">
+            <property name="text">
+             <string>导出PDF报告</string>
+            </property>
+            <property name="icon">
+             <iconset resource="../resources/resources.qrc">
+              <normaloff>:/icons/Pdf.png</normaloff>:/icons/Pdf.png</iconset>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QTableView" name="resultsTable"/>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menuBar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1073</width>
+     <height>26</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="fileMenu">
+    <property name="title">
+     <string>文件(&amp;F)</string>
+    </property>
+    <addaction name="openAction"/>
+    <addaction name="saveResultsAction"/>
+    <addaction name="exportAction"/>
+    <addaction name="exportPdfAction"/>
+    <addaction name="separator"/>
+    <addaction name="exitAction"/>
+   </widget>
+   <widget class="QMenu" name="processMenu">
+    <property name="title">
+     <string>处理(&amp;P)</string>
+    </property>
+    <addaction name="startAction"/>
+    <addaction name="stopAction"/>
+    <addaction name="separator"/>
+    <addaction name="configAction"/>
+   </widget>
+   <widget class="QMenu" name="viewMenu">
+    <property name="title">
+     <string>查看(&amp;V)</string>
+    </property>
+    <addaction name="zoomInAction"/>
+    <addaction name="zoomOutAction"/>
+    <addaction name="zoomFitAction"/>
+   </widget>
+   <widget class="QMenu" name="helpMenu">
+    <property name="title">
+     <string>帮助(&amp;H)</string>
+    </property>
+    <addaction name="aboutAction"/>
+   </widget>
+   <addaction name="fileMenu"/>
+   <addaction name="processMenu"/>
+   <addaction name="viewMenu"/>
+   <addaction name="helpMenu"/>
+  </widget>
+  <widget class="QToolBar" name="mainToolBar">
+   <property name="movable">
+    <bool>false</bool>
+   </property>
+   <attribute name="toolBarArea">
+    <enum>TopToolBarArea</enum>
+   </attribute>
+   <attribute name="toolBarBreak">
+    <bool>false</bool>
+   </attribute>
+   <addaction name="openAction"/>
+   <addaction name="exportPdfAction"/>
+   <addaction name="exportAction"/>
+   <addaction name="saveResultsAction"/>
+   <addaction name="separator"/>
+   <addaction name="startAction"/>
+   <addaction name="stopAction"/>
+   <addaction name="separator"/>
+   <addaction name="configAction"/>
+  </widget>
+  <widget class="QToolBar" name="viewToolBar">
+   <property name="movable">
+    <bool>false</bool>
+   </property>
+   <attribute name="toolBarArea">
+    <enum>TopToolBarArea</enum>
+   </attribute>
+   <attribute name="toolBarBreak">
+    <bool>false</bool>
+   </attribute>
+   <addaction name="zoomInAction"/>
+   <addaction name="zoomOutAction"/>
+   <addaction name="zoomFitAction"/>
+  </widget>
+  <widget class="QStatusBar" name="statusBar"/>
+  <widget class="QDockWidget" name="configDock">
+   <property name="features">
+    <set>QDockWidget::DockWidgetFeature::DockWidgetClosable|QDockWidget::DockWidgetFeature::DockWidgetMovable</set>
+   </property>
+   <property name="allowedAreas">
+    <set>Qt::DockWidgetArea::LeftDockWidgetArea|Qt::DockWidgetArea::RightDockWidgetArea</set>
+   </property>
+   <property name="windowTitle">
+    <string>RTK配置</string>
+   </property>
+   <attribute name="dockWidgetArea">
+    <number>1</number>
+   </attribute>
+   <widget class="QWidget" name="configWidget">
+    <layout class="QVBoxLayout" name="configLayout">
+     <item>
+      <widget class="QGroupBox" name="modeGroup">
+       <property name="title">
+        <string>定位模式</string>
+       </property>
+       <layout class="QVBoxLayout" name="modeLayout">
+        <item>
+         <widget class="QComboBox" name="pointModeCombo">
+          <item>
+           <property name="text">
+            <string>单点定位</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>RTK定位</string>
+           </property>
+          </item>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <widget class="QGroupBox" name="filesGroup">
+       <property name="title">
+        <string>输入文件</string>
+       </property>
+       <layout class="QGridLayout" name="fileGridLayout">
+        <item row="0" column="0" colspan="3">
+         <widget class="QGroupBox" name="formatGroup">
+          <property name="title">
+           <string>处理格式</string>
+          </property>
+          <property name="flat">
+           <bool>false</bool>
+          </property>
+          <layout class="QHBoxLayout" name="formatLayout">
+           <item>
+            <widget class="QRadioButton" name="rinexFormatRadio">
+             <property name="text">
+              <string>RINEX格式</string>
+             </property>
+             <property name="checked">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QRadioButton" name="cnbFormatRadio">
+             <property name="text">
+              <string>CNB格式</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item row="1" column="0">
+         <widget class="QLabel" name="navFileLabel">
+          <property name="text">
+           <string>导航文件:</string>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="1">
+         <widget class="QLineEdit" name="navFileEdit"/>
+        </item>
+        <item row="1" column="2">
+         <widget class="QPushButton" name="navBrowseBtn">
+          <property name="text">
+           <string>浏览...</string>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="0">
+         <widget class="QLabel" name="roverFileLabel">
+          <property name="text">
+           <string>流动站文件:</string>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="1">
+         <widget class="QLineEdit" name="roverFileEdit"/>
+        </item>
+        <item row="2" column="2">
+         <widget class="QPushButton" name="roverBrowseBtn">
+          <property name="text">
+           <string>浏览...</string>
+          </property>
+         </widget>
+        </item>
+        <item row="3" column="0">
+         <widget class="QLabel" name="baseFileLabel">
+          <property name="text">
+           <string>基准站文件:</string>
+          </property>
+         </widget>
+        </item>
+        <item row="3" column="1">
+         <widget class="QLineEdit" name="baseFileEdit"/>
+        </item>
+        <item row="3" column="2">
+         <widget class="QPushButton" name="baseBrowseBtn">
+          <property name="text">
+           <string>浏览...</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <widget class="QGroupBox" name="baseStationGroup">
+       <property name="title">
+        <string>基准站位置</string>
+       </property>
+       <layout class="QVBoxLayout" name="baseLayout">
+        <item>
+         <layout class="QHBoxLayout" name="coordTypeLayout">
+          <item>
+           <widget class="QRadioButton" name="xyzCoordRadio">
+            <property name="text">
+             <string>XYZ坐标系</string>
+            </property>
+            <property name="checked">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QRadioButton" name="blhCoordRadio">
+            <property name="text">
+             <string>BLH坐标系</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <layout class="QGridLayout" name="coordLayout">
+          <item row="0" column="0">
+           <widget class="QLabel" name="xLabel">
+            <property name="text">
+             <string>X:</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QDoubleSpinBox" name="baseXSpin">
+            <property name="decimals">
+             <number>12</number>
+            </property>
+            <property name="minimum">
+             <double>-10000000.000000000000000</double>
+            </property>
+            <property name="maximum">
+             <double>10000000.000000000000000</double>
+            </property>
+            <property name="value">
+             <double>-0.632999999914318</double>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="yLabel">
+            <property name="text">
+             <string>Y:</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QDoubleSpinBox" name="baseYSpin">
+            <property name="decimals">
+             <number>12</number>
+            </property>
+            <property name="minimum">
+             <double>-10000000.000000000000000</double>
+            </property>
+            <property name="maximum">
+             <double>10000000.000000000000000</double>
+            </property>
+            <property name="value">
+             <double>5000000.190000000409782</double>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="zLabel">
+            <property name="text">
+             <string>Z:</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QDoubleSpinBox" name="baseZSpin">
+            <property name="decimals">
+             <number>12</number>
+            </property>
+            <property name="minimum">
+             <double>-10000000.000000000000000</double>
+            </property>
+            <property name="maximum">
+             <double>10000000.000000000000000</double>
+            </property>
+            <property name="value">
+             <double>300000.310000000055879</double>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <layout class="QHBoxLayout" name="controlLayout">
+       <item>
+        <widget class="QPushButton" name="startButton">
+         <property name="text">
+          <string>开始处理</string>
+         </property>
+         <property name="icon">
+          <iconset resource="../resources/resources.qrc">
+           <normaloff>:/icons/kaishichuli.png</normaloff>:/icons/kaishichuli.png</iconset>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="stopButton">
+         <property name="enabled">
+          <bool>false</bool>
+         </property>
+         <property name="text">
+          <string>停止处理</string>
+         </property>
+         <property name="icon">
+          <iconset resource="../resources/resources.qrc">
+           <normaloff>:/icons/tingzhi.png</normaloff>:/icons/tingzhi.png</iconset>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <spacer name="verticalSpacer">
+       <property name="orientation">
+        <enum>Qt::Orientation::Vertical</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>20</width>
+         <height>40</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+    </layout>
+   </widget>
+  </widget>
+  <widget class="QDockWidget" name="logDock">
+   <property name="features">
+    <set>QDockWidget::DockWidgetFeature::DockWidgetClosable|QDockWidget::DockWidgetFeature::DockWidgetMovable</set>
+   </property>
+   <property name="allowedAreas">
+    <set>Qt::DockWidgetArea::BottomDockWidgetArea</set>
+   </property>
+   <property name="windowTitle">
+    <string>处理日志</string>
+   </property>
+   <attribute name="dockWidgetArea">
+    <number>8</number>
+   </attribute>
+   <widget class="QWidget" name="logWidget">
+    <layout class="QVBoxLayout" name="logLayout">
+     <item>
+      <layout class="QHBoxLayout" name="logControlLayout">
+       <item>
+        <widget class="QLabel" name="logLevelLabel">
+         <property name="text">
+          <string>日志级别:</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QComboBox" name="logLevelCombo">
+         <item>
+          <property name="text">
+           <string>全部</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>信息</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>警告</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>调试</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>错误</string>
+          </property>
+         </item>
+        </widget>
+       </item>
+       <item>
+        <spacer name="horizontalSpacer_3">
+         <property name="orientation">
+          <enum>Qt::Orientation::Horizontal</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>40</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QPushButton" name="clearLogButton">
+         <property name="text">
+          <string>清除日志</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <widget class="QTextEdit" name="logTextEdit">
+       <property name="readOnly">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+  </widget>
+  <widget class="QDockWidget" name="statsDock">
+   <property name="features">
+    <set>QDockWidget::DockWidgetFeature::DockWidgetClosable|QDockWidget::DockWidgetFeature::DockWidgetMovable</set>
+   </property>
+   <property name="allowedAreas">
+    <set>Qt::DockWidgetArea::RightDockWidgetArea</set>
+   </property>
+   <property name="windowTitle">
+    <string>结果统计</string>
+   </property>
+   <attribute name="dockWidgetArea">
+    <number>2</number>
+   </attribute>
+   <widget class="QWidget" name="statsWidget">
+    <layout class="QVBoxLayout" name="statsLayout">
+     <item>
+      <widget class="QGroupBox" name="generalStatsGroup">
+       <property name="styleSheet">
+        <string notr="true">QGroupBox { 
+  background-color: #f0f8ff;
+  border: 1px solid #a0c8e0;
+  border-radius: 6px;
+  margin-top: 8px;
+  font-weight: bold;
+}
+
+QGroupBox::title {
+  subcontrol-origin: margin;
+  left: 10px;
+  padding: 0 5px 0 5px;
+  color: #2060a0;
+}</string>
+       </property>
+       <property name="title">
+        <string>基本统计</string>
+       </property>
+       <layout class="QGridLayout" name="generalStatsGridLayout">
+        <item row="0" column="0">
+         <widget class="QLabel" name="totalPointsLbl">
+          <property name="font">
+           <font>
+            <bold>true</bold>
+           </font>
+          </property>
+          <property name="text">
+           <string>总数据点数:</string>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="1">
+         <widget class="QLabel" name="totalPointsLabel">
+          <property name="styleSheet">
+           <string notr="true">color: #2060a0; font-weight: bold;</string>
+          </property>
+          <property name="text">
+           <string>0</string>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="0">
+         <widget class="QLabel" name="fixedPointsLbl">
+          <property name="text">
+           <string>固定解点数:</string>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="1">
+         <widget class="QLabel" name="fixedPointsLabel">
+          <property name="styleSheet">
+           <string notr="true">color: #00b050;</string>
+          </property>
+          <property name="text">
+           <string>0</string>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="0">
+         <widget class="QLabel" name="floatPointsLbl">
+          <property name="text">
+           <string>浮点解点数:</string>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="1">
+         <widget class="QLabel" name="floatPointsLabel">
+          <property name="styleSheet">
+           <string notr="true">color: #ffc000;</string>
+          </property>
+          <property name="text">
+           <string>0</string>
+          </property>
+         </widget>
+        </item>
+        <item row="3" column="0">
+         <widget class="QLabel" name="singlePointsLbl">
+          <property name="text">
+           <string>单点定位点数:</string>
+          </property>
+         </widget>
+        </item>
+        <item row="3" column="1">
+         <widget class="QLabel" name="singlePointsLabel">
+          <property name="styleSheet">
+           <string notr="true">color: #ed1c24;</string>
+          </property>
+          <property name="text">
+           <string>0</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <widget class="QGroupBox" name="ratiosGroup">
+       <property name="styleSheet">
+        <string notr="true">QGroupBox { 
+  background-color: #fff5e6;
+  border: 1px solid #ffcc80;
+  border-radius: 6px;
+  margin-top: 8px;
+  font-weight: bold;
+}
+
+QGroupBox::title {
+  subcontrol-origin: margin;
+  left: 10px;
+  padding: 0 5px 0 5px;
+  color: #e67300;
+}</string>
+       </property>
+       <property name="title">
+        <string>定位比例</string>
+       </property>
+       <layout class="QGridLayout" name="ratiosGridLayout">
+        <item row="0" column="0">
+         <widget class="QLabel" name="fixedRateLbl">
+          <property name="text">
+           <string>固定解率:</string>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="1">
+         <widget class="QLabel" name="fixedRateLabel">
+          <property name="styleSheet">
+           <string notr="true">color: #00b050;</string>
+          </property>
+          <property name="text">
+           <string>0.0%</string>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="0">
+         <widget class="QLabel" name="floatRateLbl">
+          <property name="text">
+           <string>浮点解率:</string>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="1">
+         <widget class="QLabel" name="floatRateLabel">
+          <property name="styleSheet">
+           <string notr="true">color: #ffc000;</string>
+          </property>
+          <property name="text">
+           <string>0.0%</string>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="0">
+         <widget class="QLabel" name="singleRateLbl">
+          <property name="text">
+           <string>单点定位率:</string>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="1">
+         <widget class="QLabel" name="singleRateLabel">
+          <property name="styleSheet">
+           <string notr="true">color: #ed1c24;</string>
+          </property>
+          <property name="text">
+           <string>0.0%</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <widget class="QGroupBox" name="motionGroup">
+       <property name="styleSheet">
+        <string notr="true">QGroupBox { 
+  background-color: #f0fff0;
+  border: 1px solid #90ee90;
+  border-radius: 6px;
+  margin-top: 8px;
+  font-weight: bold;
+}
+
+QGroupBox::title {
+  subcontrol-origin: margin;
+  left: 10px;
+  padding: 0 5px 0 5px;
+  color: #228B22;
+}</string>
+       </property>
+       <property name="title">
+        <string>运动分析</string>
+       </property>
+       <layout class="QGridLayout" name="motionGridLayout">
+        <item row="0" column="0">
+         <widget class="QLabel" name="meanSpeedLbl">
+          <property name="text">
+           <string>平均速度:</string>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="1">
+         <widget class="QLabel" name="meanSpeedLabel">
+          <property name="text">
+           <string>0.000 m/s</string>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="0">
+         <widget class="QLabel" name="maxSpeedLbl">
+          <property name="text">
+           <string>最大速度:</string>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="1">
+         <widget class="QLabel" name="maxSpeedLabel">
+          <property name="text">
+           <string>0.000 m/s</string>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="0">
+         <widget class="QLabel" name="vertSpeedLbl">
+          <property name="text">
+           <string>平均垂直速度:</string>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="1">
+         <widget class="QLabel" name="vertSpeedLabel">
+          <property name="text">
+           <string>0.000 m/s</string>
+          </property>
+         </widget>
+        </item>
+        <item row="3" column="0">
+         <widget class="QLabel" name="motionStateLbl">
+          <property name="font">
+           <font>
+            <bold>true</bold>
+           </font>
+          </property>
+          <property name="text">
+           <string>估计运动状态:</string>
+          </property>
+         </widget>
+        </item>
+        <item row="3" column="1">
+         <widget class="QLabel" name="motionStateLabel">
+          <property name="font">
+           <font>
+            <bold>true</bold>
+           </font>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">color: #9900cc; font-weight: bold;</string>
+          </property>
+          <property name="text">
+           <string>未知模式</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <widget class="QGroupBox" name="heightGroup">
+       <property name="styleSheet">
+        <string notr="true">QGroupBox { 
+  background-color: #fff0f5;
+  border: 1px solid #ffb6c1;
+  border-radius: 6px;
+  margin-top: 8px;
+  font-weight: bold;
+}
+
+QGroupBox::title {
+  subcontrol-origin: margin;
+  left: 10px;
+  padding: 0 5px 0 5px;
+  color: #c71585;
+}</string>
+       </property>
+       <property name="title">
+        <string>高度分析</string>
+       </property>
+       <layout class="QGridLayout" name="heightGridLayout">
+        <item row="0" column="0">
+         <widget class="QLabel" name="meanHeightLbl">
+          <property name="text">
+           <string>平均高程:</string>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="1">
+         <widget class="QLabel" name="meanHeightLabel">
+          <property name="text">
+           <string>0.000 m</string>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="0">
+         <widget class="QLabel" name="stdHeightLbl">
+          <property name="text">
+           <string>高程标准差:</string>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="1">
+         <widget class="QLabel" name="stdHeightLabel">
+          <property name="text">
+           <string>0.000 m</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <spacer name="statsVerticalSpacer">
+       <property name="orientation">
+        <enum>Qt::Orientation::Vertical</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>20</width>
+         <height>40</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+    </layout>
+   </widget>
+  </widget>
+  <action name="openAction">
+   <property name="icon">
+    <iconset resource="../resources/resources.qrc">
+     <normaloff>:/icons/openwenjian.png</normaloff>:/icons/openwenjian.png</iconset>
+   </property>
+   <property name="text">
+    <string>打开文件(&amp;O)...</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+O</string>
+   </property>
+  </action>
+  <action name="saveResultsAction">
+   <property name="icon">
+    <iconset resource="../resources/resources.qrc">
+     <normaloff>:/icons/save.png</normaloff>:/icons/save.png</iconset>
+   </property>
+   <property name="text">
+    <string>保存结果(&amp;S)...</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+S</string>
+   </property>
+  </action>
+  <action name="exportAction">
+   <property name="icon">
+    <iconset resource="../resources/resources.qrc">
+     <normaloff>:/icons/guiji.png</normaloff>:/icons/guiji.png</iconset>
+   </property>
+   <property name="text">
+    <string>导出轨迹(&amp;E)...</string>
+   </property>
+  </action>
+  <action name="exitAction">
+   <property name="text">
+    <string>退出(&amp;Q)</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+Q</string>
+   </property>
+  </action>
+  <action name="startAction">
+   <property name="icon">
+    <iconset resource="../resources/resources.qrc">
+     <normaloff>:/icons/kaishichuli.png</normaloff>:/icons/kaishichuli.png</iconset>
+   </property>
+   <property name="text">
+    <string>开始处理</string>
+   </property>
+   <property name="shortcut">
+    <string>F5</string>
+   </property>
+  </action>
+  <action name="stopAction">
+   <property name="enabled">
+    <bool>false</bool>
+   </property>
+   <property name="icon">
+    <iconset resource="../resources/resources.qrc">
+     <normaloff>:/icons/tingzhi.png</normaloff>:/icons/tingzhi.png</iconset>
+   </property>
+   <property name="text">
+    <string>停止处理(&amp;T)</string>
+   </property>
+   <property name="shortcut">
+    <string>Esc</string>
+   </property>
+  </action>
+  <action name="configAction">
+   <property name="icon">
+    <iconset resource="../resources/resources.qrc">
+     <normaloff>:/icons/peizhijihe.png</normaloff>:/icons/peizhijihe.png</iconset>
+   </property>
+   <property name="text">
+    <string>基站配置</string>
+   </property>
+  </action>
+  <action name="zoomInAction">
+   <property name="icon">
+    <iconset resource="../resources/resources.qrc">
+     <normaloff>:/icons/放大.png</normaloff>:/icons/放大.png</iconset>
+   </property>
+   <property name="text">
+    <string>放大(&amp;I)</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl++</string>
+   </property>
+  </action>
+  <action name="zoomOutAction">
+   <property name="icon">
+    <iconset resource="../resources/resources.qrc">
+     <normaloff>:/icons/缩小.png</normaloff>:/icons/缩小.png</iconset>
+   </property>
+   <property name="text">
+    <string>缩小(&amp;O)</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+-</string>
+   </property>
+  </action>
+  <action name="zoomFitAction">
+   <property name="icon">
+    <iconset resource="../resources/resources.qrc">
+     <normaloff>:/icons/全屏.png</normaloff>:/icons/全屏.png</iconset>
+   </property>
+   <property name="text">
+    <string>适应窗口(&amp;F)</string>
+   </property>
+  </action>
+  <action name="aboutAction">
+   <property name="icon">
+    <iconset resource="../resources/resources.qrc">
+     <normaloff>:/icons/guanyu.png</normaloff>:/icons/guanyu.png</iconset>
+   </property>
+   <property name="text">
+    <string>关于(&amp;A)...</string>
+   </property>
+  </action>
+  <action name="exportPdfAction">
+   <property name="icon">
+    <iconset resource="../resources/resources.qrc">
+     <normaloff>:/icons/Pdf.png</normaloff>:/icons/Pdf.png</iconset>
+   </property>
+   <property name="text">
+    <string>导出PDF报告(&amp;P)...</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+P</string>
+   </property>
+  </action>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>MapWidget</class>
+   <extends>QWidget</extends>
+   <header>mapwidget.h</header>
+   <container>1</container>
+  </customwidget>
+ </customwidgets>
+ <resources>
+  <include location="../resources/resources.qrc"/>
+ </resources>
+ <connections/>
+</ui>

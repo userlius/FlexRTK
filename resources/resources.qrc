@@ -1,0 +1,28 @@
+<RCC>
+    <qresource prefix="/">
+        <file>icons/dinbwei.png</file>
+        <file>icons/post.png</file>
+        <file>icons/celiang.png</file>
+        <file>icons/guanyu.png</file>
+        <file>icons/kaishichuli.png</file>
+        <file>icons/Pdf.png</file>
+        <file>icons/peizhijihe.png</file>
+        <file>icons/shujudaochu.png</file>
+        <file>icons/tingzhi.png</file>
+        <file>icons/jieguo.png</file>
+        <file>icons/guiji.png</file>
+        <file>icons/openwenjian.png</file>
+        <file>icons/save.png</file>
+        <file>icons/放大.png</file>
+        <file>icons/全屏.png</file>
+        <file>icons/缩小.png</file>
+        <file>icons/flexrtk_heng.png</file>
+        <file>icons/flexrtk.png</file>
+		<file>icons/flexrtkk.png</file>
+		<file>icons/flexrtkk11.png</file>
+    </qresource>
+    <qresource prefix="/icons">
+        <file>icons/dinbwei.png</file>
+        <file>icons/post.png</file>
+    </qresource>
+</RCC>
